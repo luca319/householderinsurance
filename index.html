@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Householder Insurance Integration | AEON Insurance Brokers</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --black: #0a0a0a;
+        --dark: #1a1a1a;
+        --gray-900: #2d2d2d;
+        --gray-700: #525252;
+        --gray-500: #737373;
+        --gray-400: #a3a3a3;
+        --gray-300: #d4d4d4;
+        --gray-200: #e5e5e5;
+        --gray-100: #f5f5f5;
+        --white: #ffffff;
+        --accent: #0066ff;
+        --accent-light: #e6f0ff;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #ffffff;
+        color: #333333;
+        line-height: 1.7;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar - Watsons Style */
+      .sidebar {
+        width: 260px;
+        background-color: #fafafa;
+        border-right: 1px solid #e8e8e8;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .logo {
+        padding: 20px 16px;
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .logo-text {
+        font-family: "Fraunces", serif;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .logo-subtext {
+        font-size: 12px;
+        color: #888888;
+        margin-top: 2px;
+      }
+
+      .nav {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 16px;
+        border: none;
+        background-color: transparent;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #555555;
+        text-align: left;
+        transition: all 0.2s ease;
+        width: 100%;
+        font-family: inherit;
+      }
+
+      .nav-item:hover {
+        background-color: #f0f0f0;
+      }
+
+      .nav-item.active {
+        background-color: var(--black);
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .nav-icon {
+        font-size: 18px;
+        width: 24px;
+        text-align: center;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid #e8e8e8;
+        background-color: #f5f5f5;
+      }
+
+      .footer-text {
+        font-size: 12px;
+        color: var(--black);
+        font-weight: 600;
+      }
+
+      .footer-subtext {
+        font-size: 11px;
+        color: #888888;
+        margin-top: 2px;
+      }
+
+      /* Main Content */
+      .main {
+        flex: 1;
+        margin-left: 260px;
+      }
+
+      /* Header */
+      .header {
+        padding: 24px 48px;
+        border-bottom: 1px solid var(--gray-200);
+        background: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .header-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .header-title {
+        font-family: "Fraunces", serif;
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--black);
+      }
+
+      .header-meta {
+        display: flex;
+        gap: 24px;
+      }
+
+      .header-meta-item {
+        text-align: right;
+      }
+
+      .header-meta-item span {
+        display: block;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-400);
+      }
+
+      .header-meta-item strong {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      /* Content Area */
+      .content {
+        padding: 32px 48px;
+      }
+
+      /* Section - Hidden by default */
+      .section {
+        display: none;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      /* Floating Collapse All Button */
+      .collapse-float-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        width: 56px;
+        height: 56px;
+        background: var(--black);
+        color: var(--white);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 99;
+      }
+
+      .collapse-float-btn svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .collapse-float-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        background: var(--gray-900);
+      }
+
+      .collapse-float-btn:active {
+        transform: scale(0.95);
+      }
+
+      /* Tooltip for floating button */
+      .collapse-float-btn::before {
+        content: "Collapse All";
+        position: absolute;
+        right: 70px;
+        background: var(--black);
+        color: var(--white);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s ease;
+      }
+
+      .collapse-float-btn:hover::before {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Section Header without collapse button */
+      .section-header {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--gray-200);
+      }
+
+      .section-num {
+        font-family: "Fraunces", serif;
+        font-size: 0.85rem;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+
+      .section-title {
+        font-family: "Fraunces", serif;
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--black);
+      }
+
+      .section-body p {
+        color: var(--gray-700);
+        margin-bottom: 1rem;
+      }
+
+      .section-body strong {
+        color: var(--black);
+        font-weight: 600;
+      }
+
+      /* Subsections */
+      .subsection {
+        margin: 1.5rem 0;
+        padding-left: 1.5rem;
+        border-left: 3px solid var(--gray-200);
+      }
+
+      .subsection-header {
+        padding: 0.75rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .subsection-header:hover h3 {
+        color: var(--accent);
+      }
+
+      .subsection-header h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--black);
+        transition: color 0.2s;
+      }
+
+      .subsection-header svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--gray-400);
+        transition: transform 0.3s;
+      }
+
+      .subsection.open .subsection-header svg {
+        transform: rotate(180deg);
+      }
+
+      .subsection-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      .subsection.open .subsection-content {
+        max-height: 100000px;
+      }
+
+      .subsection-body {
+        padding: 1rem 0 0.5rem;
+      }
+
+      /* Cards */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+
+      .card {
+        padding: 1.5rem;
+        background: var(--gray-100);
+        border-radius: 12px;
+        transition: all 0.2s;
+      }
+
+      .card:hover {
+        background: var(--gray-200);
+      }
+
+      .card-label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-500);
+        margin-bottom: 0.5rem;
+      }
+
+      .card h4 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+      }
+
+      .card p {
+        font-size: 0.9rem;
+        color: var(--gray-600);
+        margin-bottom: 0 !important;
+      }
+
+      /* Highlight Box */
+      .highlight {
+        padding: 1.5rem;
+        background: var(--gray-100);
+        border-radius: 12px;
+        margin: 1.5rem 0;
+      }
+
+      .highlight-accent {
+        background: var(--accent-light);
+        border-left: 3px solid var(--accent);
+      }
+
+      .highlight-warning {
+        background: #fef2f2;
+        border-left: 3px solid #ef4444;
+      }
+
+      .highlight h4 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 0.75rem;
+      }
+
+      .highlight p {
+        margin-bottom: 0.75rem !important;
+      }
+
+      .highlight p:last-child {
+        margin-bottom: 0 !important;
+      }
+
+      /* Feature List */
+      .feature-list {
+        list-style: none;
+        margin: 1rem 0;
+      }
+
+      .feature-list li {
+        position: relative;
+        padding-left: 1.5rem;
+        margin-bottom: 0.75rem;
+        color: var(--gray-700);
+      }
+
+      .feature-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.6rem;
+        width: 6px;
+        height: 6px;
+        background: var(--black);
+        border-radius: 50%;
+      }
+
+      /* Insurer Cards */
+      .insurer-card {
+        border: 1px solid var(--gray-200);
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        transition: all 0.2s;
+      }
+
+      .insurer-card:hover {
+        border-color: var(--gray-300);
+      }
+
+      .insurer-header {
+        padding: 1.25rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        background: var(--white);
+      }
+
+      .insurer-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .insurer-avatar {
+        width: 44px;
+        height: 44px;
+        background: var(--black);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      .insurer-name h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .insurer-rating {
+        display: inline-block;
+        margin-top: 0.25rem;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-radius: 100px;
+      }
+
+      .rating-high {
+        background: #dcfce7;
+        color: #166534;
+      }
+
+      .rating-medium {
+        background: #fef3c7;
+        color: #92400e;
+      }
+
+      .rating-low {
+        background: var(--gray-200);
+        color: var(--gray-700);
+      }
+
+      .insurer-header svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--gray-400);
+        transition: transform 0.3s;
+      }
+
+      .insurer-card.open .insurer-header svg {
+        transform: rotate(180deg);
+      }
+
+      .insurer-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      .insurer-card.open .insurer-content {
+        max-height: 5000px;
+      }
+
+      .insurer-body {
+        padding: 0 1.5rem 1.5rem;
+        background: var(--gray-100);
+      }
+
+      .insurer-body-inner {
+        padding-top: 1.5rem;
+      }
+
+      .info-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .info-item label {
+        display: block;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-500);
+        margin-bottom: 0.25rem;
+      }
+
+      .info-item p {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--black);
+        margin: 0 !important;
+      }
+
+      .detail-block {
+        margin-bottom: 1.25rem;
+      }
+
+      .detail-block h5 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--black);
+        margin-bottom: 0.5rem;
+      }
+
+      .detail-block p {
+        font-size: 0.9rem;
+        color: var(--gray-600);
+        margin: 0 !important;
+      }
+
+      /* Strategy Cards */
+      .strategy-card {
+        border: 1px solid var(--gray-200);
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .strategy-header {
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        background: var(--white);
+      }
+
+      .strategy-header:hover {
+        background: var(--gray-100);
+      }
+
+      .strategy-num {
+        width: 40px;
+        height: 40px;
+        background: var(--black);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        font-weight: 500;
+        flex-shrink: 0;
+      }
+
+      .strategy-title {
+        flex: 1;
+      }
+
+      .strategy-title h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .strategy-title span {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .strategy-header svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--gray-400);
+        transition: transform 0.3s;
+      }
+
+      .strategy-card.open .strategy-header svg {
+        transform: rotate(180deg);
+      }
+
+      .strategy-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      .strategy-card.open .strategy-content {
+        max-height: 3000px;
+      }
+
+      .strategy-body {
+        padding: 0 1.5rem 1.5rem;
+        background: var(--gray-100);
+      }
+
+      .strategy-body-inner {
+        padding-top: 1.5rem;
+      }
+
+      .pitch-box {
+        padding: 1rem;
+        background: var(--white);
+        border-radius: 8px;
+        margin-bottom: 1.25rem;
+      }
+
+      .pitch-box label {
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-500);
+      }
+
+      .pitch-box p {
+        margin: 0.5rem 0 0 !important;
+        color: var(--black);
+        font-weight: 500;
+      }
+
+      .reason-item {
+        padding: 1rem;
+        background: var(--white);
+        border-radius: 8px;
+        margin-bottom: 0.75rem;
+      }
+
+      .reason-item strong {
+        color: var(--black);
+      }
+
+      .reason-item span {
+        color: var(--gray-600);
+      }
+
+      /* Phase Cards */
+      .phase-card {
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+        margin-bottom: 0.75rem;
+        overflow: hidden;
+      }
+
+      .phase-header {
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        background: var(--white);
+      }
+
+      .phase-header:hover {
+        background: var(--gray-100);
+      }
+
+      .phase-badge {
+        padding: 0.25rem 0.75rem;
+        background: var(--black);
+        color: var(--white);
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 100px;
+      }
+
+      .phase-header h5 {
+        flex: 1;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--black);
+      }
+
+      .phase-header svg {
+        width: 16px;
+        height: 16px;
+        stroke: var(--gray-400);
+        transition: transform 0.3s;
+      }
+
+      .phase-card.open .phase-header svg {
+        transform: rotate(180deg);
+      }
+
+      .phase-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .phase-card.open .phase-content {
+        max-height: 1000px;
+      }
+
+      .phase-body {
+        padding: 1.25rem;
+        background: var(--gray-100);
+      }
+
+      .phase-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .phase-item label {
+        display: block;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--gray-500);
+        margin-bottom: 0.25rem;
+      }
+
+      .phase-item p {
+        font-size: 0.9rem;
+        color: var(--black);
+        margin: 0 !important;
+      }
+
+      /* Comparison Table */
+      .table-wrapper {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+        border: 1px solid var(--gray-200);
+        border-radius: 12px;
+      }
+
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+
+      .comparison-table th {
+        padding: 1rem;
+        text-align: left;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--gray-500);
+        background: var(--gray-100);
+        border-bottom: 1px solid var(--gray-200);
+        font-weight: 600;
+      }
+
+      .comparison-table td {
+        padding: 1rem;
+        border-bottom: 1px solid var(--gray-200);
+        color: var(--gray-700);
+        vertical-align: top;
+      }
+
+      .comparison-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .comparison-table tbody tr {
+        transition: background 0.2s;
+      }
+
+      .comparison-table tbody tr:hover {
+        background: var(--gray-100);
+      }
+
+      .comparison-table strong {
+        color: var(--black);
+      }
+
+      .status-good {
+        color: #16a34a;
+        font-weight: 500;
+      }
+
+      /* Conclusion Box */
+      .conclusion {
+        padding: 3rem;
+        background: var(--black);
+        border-radius: 20px;
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      .conclusion h3 {
+        font-family: "Fraunces", serif;
+        font-size: 1.75rem;
+        font-weight: 500;
+        color: var(--white);
+        margin-bottom: 1rem;
+      }
+
+      .conclusion p {
+        font-size: 1.1rem;
+        color: var(--gray-400);
+        max-width: 600px;
+        margin: 0 auto !important;
+        line-height: 1.7;
+      }
+
+      .conclusion .accent {
+        color: var(--white);
+        font-weight: 500;
+      }
+
+      /* Responsive */
+      @media (max-width: 1200px) {
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 220px;
+        }
+        .main {
+          margin-left: 220px;
+        }
+        .header,
+        .content {
+          padding: 24px;
+        }
+        .header-meta {
+          display: none;
+        }
+        .info-row,
+        .phase-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div>
+            <span class="logo-text">AEON Insurance</span>
+            <p class="logo-subtext">Brokers Malaysia</p>
+          </div>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="nav-item active" data-section="section-1">
+            <span class="nav-icon">📋</span>
+            <span>Executive Summary</span>
+          </button>
+          <button class="nav-item" data-section="section-2">
+            <span class="nav-icon">📈</span>
+            <span>Market Landscape</span>
+          </button>
+          <button class="nav-item" data-section="section-3">
+            <span class="nav-icon">🏢</span>
+            <span>Product Comparison</span>
+          </button>
+          <button class="nav-item" data-section="section-4">
+            <span class="nav-icon">⚙️</span>
+            <span>Technical Feasibility</span>
+          </button>
+          <button class="nav-item" data-section="section-5">
+            <span class="nav-icon">📊</span>
+            <span>Comparative Matrix</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="footer-text">Strategic Market Assessment</p>
+          <p class="footer-subtext">Malaysia 2025 • Contents Only</p>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <!-- Header -->
+        <header class="header">
+          <div class="header-top">
+            <h1 class="header-title">Householder Insurance Integration</h1>
+            <div class="header-meta">
+              <div class="header-meta-item">
+                <span>Prepared For</span>
+                <strong>AEON Insurance Brokers</strong>
+              </div>
+              <div class="header-meta-item">
+                <span>Focus</span>
+                <strong>Contents Only</strong>
+              </div>
+              <div class="header-meta-item">
+                <span>Market</span>
+                <strong>Malaysia 2025</strong>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content">
+          <!-- Section 1: Executive Summary -->
+          <div class="section active" id="section-1">
+            <div class="section-header">
+              <p class="section-num">Section 01</p>
+              <h2 class="section-title">Executive Intelligence Summary</h2>
+            </div>
+            <div class="section-body">
+              <div class="subsection open">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>1.1 Strategic Mandate and Scope</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      This research report has been commissioned to guide AEON
+                      Insurance Brokers in the strategic selection of a General
+                      Insurance partner. The primary objective is to execute a
+                      seamless integration of a "Householder Insurance" (Home
+                      Contents) product within the AEON ecosystem. The scope of
+                      this analysis is rigorously confined to Householder
+                      Insurance, specifically targeting the
+                      <strong>"Contents Only"</strong> segment.
+                    </p>
+                    <p>
+                      This distinction is critical; while Houseowner (Building)
+                      insurance is often mandated by mortgage providers,
+                      Householder insurance represents a
+                      <strong
+                        >voluntary, under-penetrated, and high-velocity retail
+                        opportunity</strong
+                      >
+                      suitable for AEON's diverse customer base, which ranges
+                      from renters to condo-owners.
+                    </p>
+                    <div class="highlight">
+                      <h4>Evaluation Criteria</h4>
+                      <ul class="feature-list">
+                        <li>
+                          <strong>Technical Feasibility:</strong> The maturity
+                          of the insurer's API ecosystem to support high-volume,
+                          low-latency integration with AEON's digital platforms.
+                        </li>
+                        <li>
+                          <strong>Product Competitiveness:</strong> A granular
+                          analysis of coverage limits, exclusions, "First Loss"
+                          mechanisms, and pricing structures.
+                        </li>
+                        <li>
+                          <strong>Strategic Alignment:</strong> The cultural and
+                          operational fit between the insurer's value
+                          proposition and AEON's retail-first, customer-centric
+                          model.
+                        </li>
+                      </ul>
+                    </div>
+                    <p>
+                      The report synthesizes exhaustive data from key market
+                      players, with a specific focus on
+                      <strong
+                        >Tune Protect, Allianz, Generali, Etiqa, Zurich, and
+                        MSIG</strong
+                      >. It explores beyond surface-level brochureware to
+                      dissect policy wordings, exclusions, and technical
+                      documentation, providing AEON with a risk-adjusted,
+                      data-backed recommendation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>
+                    1.2 The Malaysian "Contents" Gap: A Market Opportunity
+                  </h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      The Malaysian residential insurance market exhibits a
+                      structural imbalance. While building insurance penetration
+                      is high due to mortgage requirements,
+                      <strong
+                        >contents insurance remains significantly
+                        under-penetrated</strong
+                      >. This "Protection Gap" presents a prime opportunity for
+                      AEON.
+                    </p>
+                    <div class="highlight highlight-accent">
+                      <h4>The "First Loss" Revolution</h4>
+                      <p>
+                        The traditional barrier to entry—the complexity of
+                        declaring a full inventory to avoid the "Average
+                        Clause"—has been dismantled by the emergence of
+                        <strong>"First Loss" products</strong>. These modular
+                        products allow customers to insure contents for a fixed
+                        sum (e.g., RM25,000) without a detailed inventory,
+                        eliminating the friction that typically kills conversion
+                        in a retail environment.
+                      </p>
+                    </div>
+                    <p>
+                      Furthermore, the rise of the
+                      <strong>"Generation Rent" demographic</strong> in urban
+                      centers like Kuala Lumpur and Penang aligns perfectly with
+                      AEON's urban retail footprint. These consumers possess
+                      high-value portable electronics and lifestyle assets but
+                      do not own the physical structures they inhabit. They
+                      require a portable, flexible, and digital-first contents
+                      policy, not a legacy fire tariff product.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>1.3 High-Level Findings</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <div class="highlight">
+                      <h4>The Rise of Modular Architecture</h4>
+                      <p>
+                        The market leaders have moved away from rigid tariff
+                        structures. <strong>Allianz</strong> with its Smart Home
+                        Cover and <strong>Generali</strong> with Home Protector
+                        Enhanced utilize a modular "pick-and-mix" architecture.
+                        This structure supports digital integration by allowing
+                        users to toggle benefits (e.g., toggling "HomeFix" or
+                        "Landlord Insurance") on a screen, mirroring the
+                        e-commerce experience of AEON's online store.
+                      </p>
+                    </div>
+                    <div class="highlight">
+                      <h4>Digital Velocity vs. Legacy Scale</h4>
+                      <p>
+                        A distinct dichotomy exists in the market.
+                        <strong>Tune Protect</strong> has positioned itself as
+                        the "AirAsia of Insurance," offering the highest
+                        technical velocity with public-facing Partner APIs and a
+                        streamlined 3-minute underwriting process. Conversely,
+                        legacy giants like
+                        <strong>Allianz and MSIG</strong> offer superior brand
+                        equity and deeper service networks (e.g., home repair
+                        assistance) but rely on heavier, enterprise-grade
+                        integration pathways.
+                      </p>
+                    </div>
+                    <div class="highlight">
+                      <h4>Differentiation via "Lifestyle" Perils</h4>
+                      <p>
+                        Coverage for standard perils (Fire, Lightning) is
+                        commoditized. Differentiation is now achieved through
+                        lifestyle add-ons:
+                      </p>
+                      <ul class="feature-list">
+                        <li>
+                          <strong>Generali</strong> creates a niche for
+                          high-net-worth individuals with a 50% sub-limit for
+                          jewelry (vs. the market standard of 33%).
+                        </li>
+                        <li>
+                          <strong>Tune Protect</strong> targets the tech-savvy
+                          demographic with specific coverage for Smart Home
+                          devices.
+                        </li>
+                        <li>
+                          <strong>Etiqa</strong> focuses on speed, offering
+                          immediate cash relief for inconvenience, appealing to
+                          the mass market's need for liquidity during disasters.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>1.4 Principal Recommendation</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <div class="highlight highlight-accent">
+                      <h4>Primary Partner: Tune Protect</h4>
+                      <p>
+                        The analysis concludes with a high-confidence
+                        recommendation for <strong>Tune Protect</strong> as the
+                        primary integration partner for AEON's mass-market
+                        Householder proposition. Their Home Easy product aligns
+                        seamlessly with a high-volume retail environment due to
+                        its low entry price (~RM50/year), API-first
+                        architecture, and "First Loss" simplicity.
+                      </p>
+                    </div>
+                    <div class="card-grid">
+                      <div class="card">
+                        <p class="card-label">Primary Partner</p>
+                        <h4>Tune Protect</h4>
+                        <p>
+                          Mass-market proposition with low entry price
+                          (~RM50/year), API-first architecture, and "First Loss"
+                          simplicity for high-volume retail.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <p class="card-label">Secondary Partner</p>
+                        <h4>Allianz</h4>
+                        <p>
+                          Premium/affluent segment (AEON Platinum Cardholders).
+                          HomeFix assistance service provides tangible
+                          "concierge" value proposition.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Market Landscape -->
+          <div class="section" id="section-2">
+            <div class="section-header">
+              <p class="section-num">Section 02</p>
+              <h2 class="section-title">
+                Market Landscape: Regulatory and Consumer Dynamics
+              </h2>
+            </div>
+            <div class="section-body">
+              <p>
+                Understanding the regulatory and consumer environment is a
+                prerequisite for selecting a partner that can navigate the
+                nuances of the Malaysian market.
+              </p>
+
+              <div class="subsection open">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>
+                    2.1 Regulatory Framework: Post-Detariffication Pricing
+                  </h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      The liberalized environment following the phased
+                      detariffication by Bank Negara Malaysia (BNM) has
+                      fundamentally altered pricing strategies. Insurers are no
+                      longer bound by strict tariff multipliers for "Enhanced"
+                      products. This is crucial for AEON as it allows for
+                      dynamic pricing models.
+                    </p>
+                    <div class="card-grid">
+                      <div class="card">
+                        <h4>Dynamic Pricing</h4>
+                        <p>
+                          Partners like Tune Protect and Generali utilize
+                          risk-based pricing algorithms that consider granular
+                          data points (e.g., flood risk at a specific postcode)
+                          rather than broad area codes. This allows for more
+                          competitive pricing for customers in low-risk areas.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Product Innovation</h4>
+                        <p>
+                          Detariffication has enabled the bundling of
+                          "Assistance Services" (non-risk based) with
+                          "Indemnity" (risk-based) covers. Allianz monetizes its
+                          HomeFix service as a value-add separate from risk
+                          premium.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Consumer Protection</h4>
+                        <p>
+                          All shortlisted partners are members of PIDM
+                          (Perbadanan Insurans Deposit Malaysia), guaranteeing
+                          policy benefits up to RM500,000. This is a critical
+                          trust signal for first-time insurance buyers.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>2.2 The "Average Clause" vs. "First Loss" Basis</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      A technical but vital distinction in this market is the
+                      method of valuation.
+                    </p>
+                    <div class="highlight">
+                      <h4>Full Value (Average Clause)</h4>
+                      <p>
+                        Traditional policies require the customer to insure the
+                        full replacement value of all contents in the home. If
+                        they underinsure (e.g., insuring RM20,000 for RM50,000
+                        worth of goods), the "Average Clause" applies, and
+                        claims are reduced proportionally. This is a
+                        <strong>high-friction model for retail</strong>, as
+                        customers rarely know the full value of their
+                        possessions.
+                      </p>
+                    </div>
+                    <div class="highlight highlight-accent">
+                      <h4>First Loss Basis</h4>
+                      <p>
+                        Products like
+                        <strong>Tune Protect's Home Easy</strong> and specific
+                        plans under
+                        <strong>Allianz's Smart Home Cover</strong> operate on a
+                        "First Loss" basis. The customer selects a limit (e.g.,
+                        RM10,000) and is covered up to that amount regardless of
+                        the total value of contents in the home. This eliminates
+                        the penalty for underinsurance and simplifies the user
+                        journey to a single click.
+                      </p>
+                    </div>
+                    <div class="highlight highlight-warning">
+                      <h4>Strategic Implication</h4>
+                      <p>
+                        AEON should
+                        <strong
+                          >exclusively prioritize "First Loss" products</strong
+                        >
+                        for its digital channels to minimize abandonment rates
+                        during the quote process.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>2.3 Tax and Cost Structure</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      The cost structure for Householder insurance in Malaysia
+                      includes specific government levies that must be
+                      transparently displayed in AEON's interface.
+                    </p>
+                    <div class="card-grid">
+                      <div class="card" style="text-align: center">
+                        <p class="card-label">Sales and Service Tax (SST)</p>
+                        <h4 style="font-size: 1.5rem">8%</h4>
+                        <p>For taxable general insurance policies</p>
+                      </div>
+                      <div class="card" style="text-align: center">
+                        <p class="card-label">Stamp Duty</p>
+                        <h4 style="font-size: 1.5rem">RM10.00</h4>
+                        <p>Flat fee per policy</p>
+                      </div>
+                      <div class="card" style="text-align: center">
+                        <p class="card-label">Standard Commissions</p>
+                        <h4 style="font-size: 1.5rem">15%</h4>
+                        <p>Capped for agency commissions</p>
+                      </div>
+                    </div>
+                    <p>
+                      However, as a corporate broker, AEON may negotiate
+                      distinct profit-sharing or volume-based overrides,
+                      particularly with partners like Tune Protect that operate
+                      with lower overheads.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>2.4 The Digital Distribution Shift</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      The market is witnessing a migration from agency-led
+                      distribution to direct and embedded channels.
+                    </p>
+                    <div class="highlight">
+                      <h4>Aggregators</h4>
+                      <p>
+                        Platforms like RinggitPlus have commoditized price
+                        comparison. To compete, AEON cannot just offer a "list
+                        of insurers." It must offer an
+                        <strong>integrated experience</strong>—offering
+                        insurance as an add-on when a customer buys a TV, or as
+                        a benefit of the AEON Member Plus card.
+                      </p>
+                    </div>
+                    <div class="highlight highlight-accent">
+                      <h4>Embedded Insurance: The Frontier</h4>
+                      <p>
+                        Tune Protect's partnership with AirAsia (embedded travel
+                        insurance) serves as the blueprint. The insurer's
+                        ability to inject a "Protection" endpoint into a
+                        third-party checkout flow is the
+                        <strong>primary technical KPI</strong> for this
+                        integration.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Product Comparison -->
+          <div class="section" id="section-3">
+            <div class="section-header">
+              <p class="section-num">Section 03</p>
+              <h2 class="section-title">
+                Product Comparison: Detailed Analysis
+              </h2>
+            </div>
+            <div class="section-body">
+              <p>
+                This section provides an exhaustive analysis of the specific
+                "Householder" (Contents) products from the shortlisted
+                candidates. The focus is on coverage nuances that directly
+                impact the customer value proposition.
+              </p>
+
+              <!-- Tune Protect -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">TUN</div>
+                    <div class="insurer-name">
+                      <h4>Tune Protect: Home Easy</h4>
+                      <span class="insurer-rating rating-high"
+                        >Best for Mass Market / Digital</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>
+                            The "Budget Airline" model — fast, cheap,
+                            digital-only
+                          </p>
+                        </div>
+                        <div class="info-item">
+                          <label>AEON Relevance</label>
+                          <p>
+                            High alignment with mass-market retail and younger
+                            demographics
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Coverage Structure</h5>
+                        <p>
+                          <strong>Sum Insured Tiers:</strong> Offers three
+                          simplified tiers: RM25,000, RM40,000, and RM50,000.
+                          This "t-shirt sizing" (Small, Medium, Large) is
+                          perfect for mobile interfaces.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Price Point:</strong> Extremely aggressive.
+                          Marketing claims "More than 40% savings" compared to
+                          tariff rates. Entry premiums can be as low as
+                          RM50/year.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Standard Perils:</strong> Includes Fire,
+                          Lightning, Explosion, Bursting Pipes, and Flood as
+                          standard. The inclusion of flood as a standard peril
+                          is a significant competitive advantage in Malaysia.
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Differentiation (The "Smart" Angle)</h5>
+                        <p>
+                          <strong>Smart Home Devices Protection Pack:</strong>
+                          An optional add-on covering IoT devices (CCTV, smart
+                          locks) up to RM10,000. This provides a direct
+                          cross-selling narrative for AEON's electronics
+                          department.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Personal Liability:</strong> Offers a high
+                          limit of RM250,000 (complimentary with bundled
+                          purchase, or RM50 add-on).
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Policy Nuances</h5>
+                        <p>
+                          <strong>Unoccupancy:</strong> Coverage ceases if the
+                          home is left unoccupied for more than 90 days
+                          (standard is often 60). This is more generous than
+                          competitors.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Jewelry Limit:</strong> Adheres to the
+                          standard market limit of 1/3 of the total sum insured.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Allianz -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">ALZ</div>
+                    <div class="insurer-name">
+                      <h4>Allianz: Smart Home Cover</h4>
+                      <span class="insurer-rating rating-medium"
+                        >Best for Premium / Service</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>
+                            The "Premium Modular" model — customizable,
+                            service-oriented, reliable
+                          </p>
+                        </div>
+                        <div class="info-item">
+                          <label>AEON Relevance</label>
+                          <p>
+                            High alignment with affluent customers who value
+                            service over lowest price
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Coverage Structure</h5>
+                        <p>
+                          <strong>Modular Design:</strong> AEON customers can
+                          choose "Contents Only" but can also add "HomeFix" or
+                          "Landlord Insurance".
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>First Loss Options:</strong> Provides specific
+                          plans (Plan 1 to Plan 5) ranging from RM10,000 to
+                          RM100,000 coverage on a first-loss basis.
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>The "HomeFix" Ecosystem — Allianz's "Moat"</h5>
+                        <p>
+                          This is not just insurance; it is a
+                          <strong>service</strong>. It covers the repair costs
+                          for mundane issues like burst pipes (up to RM1,500),
+                          termite damage, and lock replacement.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Strategic Value:</strong> In a retail context,
+                          selling a "Home Repair Service" is often easier than
+                          selling "Insurance." It feels like a utility.
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Policy Nuances</h5>
+                        <p>
+                          <strong>Flood Excess:</strong> While flood is covered,
+                          it typically carries an excess (e.g., 1% of Sum
+                          Insured or RM200). This is a friction point that must
+                          be disclosed.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Agreed Value:</strong> Allianz pushes "Agreed
+                          Value" to minimize disputes, ensuring claimants get
+                          the full sum insured in a total loss.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Generali -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">GEN</div>
+                    <div class="insurer-name">
+                      <h4>Generali: Home Protector Enhanced</h4>
+                      <span class="insurer-rating rating-medium"
+                        >Best for High Net Worth</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>
+                            The "High Net Worth" protector — high limits,
+                            extensive coverage options
+                          </p>
+                        </div>
+                        <div class="info-item">
+                          <label>AEON Relevance</label>
+                          <p>
+                            Ideal for specific campaigns targeting high-spenders
+                            (e.g., jewelry department)
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Coverage Structure</h5>
+                        <p>
+                          <strong>Householder vs. All Risks:</strong> Unique in
+                          offering a distinct "All Risks" upgrade for contents.
+                          Standard "Householder" covers named perils (fire,
+                          theft). "All Risks" covers accidental damage (e.g.,
+                          dropping a vase).
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Jewelry Sub-Limit:</strong> Offers an option
+                          to increase the jewelry/valuables limit to 50% of the
+                          total sum insured. This is significantly higher than
+                          the industry standard of 33.3%.
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Niche Perils</h5>
+                        <p>
+                          <strong>Terrorism Cover:</strong> Includes up to
+                          RM500,000 coverage for material damage caused by
+                          terrorism, a rarity in standard policies.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Burst Pipe Limit:</strong> High limit of
+                          RM1,500 for repair costs (hacking and plastering).
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>No Average Clause:</strong> Explicitly markets
+                          "No Average Clause" for its Enhanced product, reducing
+                          claim anxiety.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Etiqa -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">ETQ</div>
+                    <div class="insurer-name">
+                      <h4>Etiqa: Home Secure</h4>
+                      <span class="insurer-rating rating-high"
+                        >Best for Speed / Takaful</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>
+                            The "Speed and Takaful" option — instant claims,
+                            Shariah-compliant
+                          </p>
+                        </div>
+                        <div class="info-item">
+                          <label>AEON Relevance</label>
+                          <p>
+                            Essential for addressing the Muslim market segment
+                            via Takaful
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Coverage Structure</h5>
+                        <p>
+                          <strong>Cash Relief:</strong> Focuses on liquidity.
+                          Provides immediate cash assistance (e.g., RM1,000) for
+                          inconvenience due to fire or flood.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Robbery Benefits:</strong> Includes
+                          compensation for death caused by robbery or fire
+                          (RM10,000 limit).
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Differentiation</h5>
+                        <p>
+                          <strong>Video Claims:</strong> Etiqa is known for its
+                          fast "E-Cleva" video claims process. For AEON,
+                          marketing "Instant Claims" is a powerful message.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Takaful:</strong> The Householder Takaful
+                          product operates on Wakalah (agency) and Tabarru
+                          (donation) concepts. This is critical for compliance
+                          with Islamic finance principles preferred by many
+                          Malaysian consumers.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Zurich -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">ZUR</div>
+                    <div class="insurer-name">
+                      <h4>Zurich: Z-HomeProtect</h4>
+                      <span class="insurer-rating rating-low"
+                        >Flexible Takaful Alternative</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>The "Flexible Takaful" alternative</p>
+                        </div>
+                        <div class="info-item">
+                          <label>Coverage Structure</label>
+                          <p>
+                            Offers distinct sections for Houseowner and
+                            Householder
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Standard Perils</h5>
+                        <p>
+                          Covers Fire, Lightning, Domestic Explosion, and Flood.
+                        </p>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Policy Nuances</h5>
+                        <p>
+                          <strong>Exclusions:</strong> Explicitly excludes
+                          subsidence and landslip unless added back.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Jewelry Limit:</strong> Strictly 1/3 of total
+                          sum insured.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MSIG -->
+              <div class="insurer-card">
+                <div class="insurer-header" onclick="toggleInsurer(this)">
+                  <div class="insurer-info">
+                    <div class="insurer-avatar">MSG</div>
+                    <div class="insurer-name">
+                      <h4>MSIG: Home Safe Plus</h4>
+                      <span class="insurer-rating rating-low"
+                        >Traditional Reliable</span
+                      >
+                    </div>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="insurer-content">
+                  <div class="insurer-body">
+                    <div class="insurer-body-inner">
+                      <div class="info-row">
+                        <div class="info-item">
+                          <label>Positioning</label>
+                          <p>The "Traditional Reliable" option</p>
+                        </div>
+                        <div class="info-item">
+                          <label>Home Assist</label>
+                          <p>
+                            Includes a referral service for contractors
+                            (plumbers, electricians)
+                          </p>
+                        </div>
+                      </div>
+                      <div class="detail-block">
+                        <h5>Coverage Limits</h5>
+                        <p>
+                          <strong>Personal Liability:</strong> Limited to
+                          RM50,000 standard, which is lower than Tune's
+                          RM250,000.
+                        </p>
+                        <p style="margin-top: 0.75rem !important">
+                          <strong>Mirrors:</strong> Specific coverage for
+                          breakage of mirrors (RM500 limit), a legacy clause
+                          that is less relevant today but still present.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Technical Feasibility -->
+          <div class="section" id="section-4">
+            <div class="section-header">
+              <p class="section-num">Section 04</p>
+              <h2 class="section-title">
+                Technical Feasibility: The Integration Ecosystem
+              </h2>
+            </div>
+            <div class="section-body">
+              <p>
+                For AEON, the ability to integrate the insurance product
+                directly into its existing digital infrastructure (AEON Wallet,
+                E-commerce site) is as important as the product itself. This
+                section analyzes the API maturity of the candidates.
+              </p>
+
+              <div class="subsection open">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>4.1 Tune Protect: The API-First Leader</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      Tune Protect operates on a modern tech stack designed for
+                      high-velocity partner integrations.
+                    </p>
+                    <div class="highlight highlight-accent">
+                      <h4>Architecture: RESTful API</h4>
+                      <p>
+                        Their system is built on a RESTful API architecture,
+                        specifically designed for "Affiliates" and "Partners."
+                      </p>
+                    </div>
+                    <div class="card-grid">
+                      <div class="card">
+                        <h4>Authentication</h4>
+                        <p>
+                          Uses standard API Key and Network ID authentication.
+                          This allows for secure, server-to-server
+                          communication.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Functionality</h4>
+                        <p>
+                          The API supports "creating and embedding powerful
+                          widgets". AEON could embed a "Get Quote" widget
+                          directly on its product pages without redirecting the
+                          user.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Account Management</h4>
+                        <p>
+                          Partners can programmatically access account details,
+                          facilitating real-time reconciliation of sales data.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="highlight">
+                      <h4>Proven Scale</h4>
+                      <p>
+                        The successful deployment of the AirAsia Delay Lounge
+                        Pass via API demonstrates their ability to handle
+                        real-time triggers (e.g., flight delay data) and
+                        immediate service fulfillment. This capability
+                        translates well to retail triggers (e.g., "Item
+                        Delivered" trigger → "Insurance Active").
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>4.2 Allianz: The Enterprise Gateway</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      Allianz utilizes a robust, secure, but heavier integration
+                      model.
+                    </p>
+                    <div class="card-grid">
+                      <div class="card">
+                        <h4>API Gateway</h4>
+                        <p>
+                          Allianz uses the Axway API Gateway to manage its API
+                          traffic. This provides enterprise-grade security
+                          (OAuth 2.0), throttling, and analytics.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Integration Style</h4>
+                        <p>
+                          Likely involves a B2B2C model where AEON acts as a
+                          referrer, passing data securely to Allianz's engine.
+                          Secure but may have a longer "go-live" timeline.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Mobile SDKs</h4>
+                        <p>
+                          Allianz supports iOS and Android SDKs, allowing for
+                          deep integration into the AEON Wallet app.
+                        </p>
+                      </div>
+                    </div>
+                    <p>
+                      While they have a global developer portal (Allianz
+                      Direct), local Malaysian integrations often require a
+                      formal onboarding process to access the MyAllianz or
+                      partner-specific APIs.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>4.3 Generali: The B2B Portal Approach</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      <strong>Developer Portal:</strong> Generali Malaysia
+                      advertises a B2B API developer portal explicitly for
+                      "Home" products.
+                    </p>
+                    <p>
+                      <strong>Simplicity:</strong> They market "simple steps" to
+                      sell products on websites/mobile apps. This indicates a
+                      focus on pre-built widgets or simplified API wrappers,
+                      reducing the development burden on AEON's IT team.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>4.4 Zurich: The "eXchange" Platform</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <div class="highlight highlight-accent">
+                      <h4>Open API Strategy: Zurich eXchange</h4>
+                      <p>
+                        Zurich has launched Zurich eXchange, a dedicated open
+                        API platform.
+                      </p>
+                    </div>
+                    <p>
+                      <strong>Sandbox Environment:</strong> Critical for
+                      developers, this platform allows AEON's team to "mock" API
+                      services and download specifications before signing a
+                      contract. This dramatically reduces technical risk during
+                      the evaluation phase.
+                    </p>
+                    <p>
+                      <strong>Capabilities:</strong> Includes APIs for "Document
+                      Domain" (processing policy PDFs) and "Underwriting"
+                      (getting quotes).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Comparative Matrix -->
+          <div class="section" id="section-5">
+            <div class="section-header">
+              <p class="section-num">Section 05</p>
+              <h2 class="section-title">
+                Comparative Matrix: Householder (Contents) Focus
+              </h2>
+            </div>
+            <div class="section-body">
+              <p>
+                The following matrix crystallizes the differences across key
+                dimensions relevant to a retail integration.
+              </p>
+
+              <div class="table-wrapper">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Tune Protect</th>
+                      <th>Allianz</th>
+                      <th>Generali</th>
+                      <th>Etiqa</th>
+                      <th>Zurich</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Best For</strong></td>
+                      <td class="status-good">Mass Market / Digital</td>
+                      <td>Premium / Service</td>
+                      <td>High Net Worth</td>
+                      <td>Speed / Takaful</td>
+                      <td>Simplicity</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Pricing Model</strong></td>
+                      <td class="status-good">Aggressive (~RM50)</td>
+                      <td>Mid-Premium</td>
+                      <td>Mid-High</td>
+                      <td>Competitive</td>
+                      <td>Standard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Flood Cover</strong></td>
+                      <td class="status-good">Standard (Included)</td>
+                      <td>Standard (Excess)</td>
+                      <td>Add-on/Enhanced</td>
+                      <td>Standard</td>
+                      <td>Standard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Personal Liability</strong></td>
+                      <td class="status-good">Up to RM250k</td>
+                      <td>Included (Var.)</td>
+                      <td>Worldwide (Rider)</td>
+                      <td>RM50,000</td>
+                      <td>RM50,000</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Jewelry Limit</strong></td>
+                      <td>1/3 of Sum</td>
+                      <td>1/3 of Sum</td>
+                      <td class="status-good">Up to 50%</td>
+                      <td>1/3 of Sum</td>
+                      <td>1/3 of Sum</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Single Item Limit</strong></td>
+                      <td>5% of Sum</td>
+                      <td>5% of Sum</td>
+                      <td class="status-good">10% (All Risks)</td>
+                      <td>5% of Sum</td>
+                      <td>10% of Sum</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Assistance</strong></td>
+                      <td>Home Care Pack</td>
+                      <td class="status-good">HomeFix (Best)</td>
+                      <td>Burst Pipe/Locks</td>
+                      <td>Cash Relief RM1k</td>
+                      <td>Basic</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Unoccupancy</strong></td>
+                      <td class="status-good">90 Days</td>
+                      <td>60 Days</td>
+                      <td>Standard</td>
+                      <td>Standard</td>
+                      <td>Standard</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tech Velocity</strong></td>
+                      <td class="status-good">High (Partner API)</td>
+                      <td>Medium (Enterprise)</td>
+                      <td>Medium (B2B Portal)</td>
+                      <td>Medium</td>
+                      <td class="status-good">High (Sandbox)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>IoT Coverage</strong></td>
+                      <td class="status-good">Yes (Smart Home)</td>
+                      <td>No</td>
+                      <td>No</td>
+                      <td>No</td>
+                      <td>No</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="subsection open">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>5.1 Analysis of Matrix Data</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <div class="highlight highlight-accent">
+                      <h4>The IoT Gap</h4>
+                      <p>
+                        Only <strong>Tune Protect</strong> addresses the modern
+                        "Smart Home" directly with coverage for devices. This is
+                        a massive differentiator for AEON's electronics retail
+                        strategy.
+                      </p>
+                    </div>
+                    <div class="highlight">
+                      <h4>The Liability Gap</h4>
+                      <p>
+                        Tune Protect's
+                        <strong>RM250,000 liability limit</strong> is
+                        significantly higher than the RM50,000 standard offered
+                        by Etiqa and MSIG. In an increasingly litigious society,
+                        this offers better protection for urban dwellers.
+                      </p>
+                    </div>
+                    <div class="highlight">
+                      <h4>The Service Gap</h4>
+                      <p>
+                        <strong>Allianz dominates the service category.</strong>
+                        For customers who view insurance as a "headache,"
+                        Allianz's HomeFix turns the policy into a solution for
+                        everyday problems (plumbing, termites), increasing daily
+                        relevance.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 6: Strategic Analysis -->
+          <div class="section" id="section-6">
+            <div class="section-header">
+              <p class="section-num">Section 06</p>
+              <h2 class="section-title">Strategic Analysis and Implications</h2>
+            </div>
+            <div class="section-body">
+              <div class="subsection open">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>6.1 The "Renter Economy" Opportunity</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      Data suggests a massive protection gap among renters.
+                      Renters often mistakenly believe the landlord's insurance
+                      covers their belongings.
+                    </p>
+                    <div class="highlight highlight-accent">
+                      <h4>Strategy: Launch "AEON Renters Shield"</h4>
+                      <p>Powered by Tune Protect</p>
+                    </div>
+                    <div class="card-grid">
+                      <div class="card">
+                        <h4>Mechanism</h4>
+                        <p>
+                          Use the "First Loss" basis to offer a flat RM20,000
+                          coverage for RM50/year.
+                        </p>
+                      </div>
+                      <div class="card">
+                        <h4>Marketing</h4>
+                        <p>
+                          "Your landlord covers the walls. We cover your life."
+                          Focus on laptops, gaming consoles, and sneakers—items
+                          relevant to the younger demographic.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>6.2 The "Smart Home" Ecosystem Play</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      <strong>AEON sells the hardware</strong> (Google Home,
+                      Samsung SmartThings, CCTVs).
+                      <strong>Insurance is the software attach.</strong>
+                    </p>
+                    <div class="highlight">
+                      <h4>Integration Point</h4>
+                      <p>
+                        At the Point of Sale (POS) for any smart device, trigger
+                        a prompt:
+                        <strong
+                          >"Protect this device + your entire home network for
+                          RM65/year with Tune Protect Smart Home Pack."</strong
+                        >
+                      </p>
+                    </div>
+                    <div class="highlight highlight-accent">
+                      <h4>Value Proposition</h4>
+                      <p>
+                        This covers not just theft of the device, but
+                        potentially the "cyber" aspect or damage caused by the
+                        device (e.g., a smart plug causing a fire).
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection">
+                <div class="subsection-header" onclick="toggleSubsection(this)">
+                  <h3>6.3 The "Loyalty Loop" with Allianz</h3>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="subsection-content">
+                  <div class="subsection-body">
+                    <p>
+                      For AEON's high-value customers (Platinum Cardholders), a
+                      low-cost product may signal low quality.
+                    </p>
+                    <div class="highlight">
+                      <h4>Strategy: Premium Benefit</h4>
+                      <p>
+                        Offer <strong>Allianz Smart Home Cover</strong> as a
+                        premium benefit.
+                      </p>
+                    </div>
+                    <div class="highlight highlight-accent">
+                      <h4>Mechanism</h4>
+                      <p>
+                        <strong>"Complimentary HomeFix Service"</strong> (access
+                        to the Allianz repair network) as a perk of the AEON
+                        Platinum Card. The customer pays for the insurance, but
+                        AEON subsidizes the "HomeFix" add-on fee using marketing
+                        budget, creating a high-value differentiator for the
+                        card.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 7: Strategic Recommendation -->
+          <div class="section" id="section-7">
+            <div class="section-header">
+              <p class="section-num">Section 07</p>
+              <h2 class="section-title">Strategic Recommendation</h2>
+            </div>
+            <div class="section-body">
+              <p>
+                Based on the synthesis of technical feasibility, product fit,
+                and market dynamics, this report provides a tiered
+                recommendation.
+              </p>
+
+              <!-- Primary Partner -->
+              <div class="strategy-card">
+                <div class="strategy-header" onclick="toggleStrategy(this)">
+                  <div class="strategy-num">1</div>
+                  <div class="strategy-title">
+                    <h4>Primary Partner: The "Velocity" Partner</h4>
+                    <span>Tune Protect</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="strategy-content">
+                  <div class="strategy-body">
+                    <div class="strategy-body-inner">
+                      <div class="pitch-box">
+                        <label>Recommendation</label>
+                        <p>
+                          Tune Protect is unequivocally the best fit for AEON's
+                          core objective of a high-volume, digital-first
+                          Householder product integration.
+                        </p>
+                      </div>
+                      <div class="reason-item">
+                        <strong>Tech-First:</strong>
+                        <span
+                          >Their API maturity allows for the fastest
+                          time-to-market. The ability to embed widgets and use
+                          API keys aligns with agile development cycles.</span
+                        >
+                      </div>
+                      <div class="reason-item">
+                        <strong>Price Elasticity:</strong>
+                        <span
+                          >The ~RM50 price point falls within the "impulse buy"
+                          threshold for retail customers.</span
+                        >
+                      </div>
+                      <div class="reason-item">
+                        <strong>Product Fit:</strong>
+                        <span
+                          >The Home Easy product with its "Smart Home" add-on
+                          speaks directly to the consumer electronics segment of
+                          AEON's business.</span
+                        >
+                      </div>
+                      <div class="reason-item">
+                        <strong>Simplicity:</strong>
+                        <span
+                          >The pre-packaged tiers (25k/40k/50k) eliminate
+                          decision paralysis.</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Secondary Partner -->
+              <div class="strategy-card">
+                <div class="strategy-header" onclick="toggleStrategy(this)">
+                  <div class="strategy-num">2</div>
+                  <div class="strategy-title">
+                    <h4>Secondary Partner: The "Prestige" Partner</h4>
+                    <span>Allianz</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="strategy-content">
+                  <div class="strategy-body">
+                    <div class="strategy-body-inner">
+                      <div class="pitch-box">
+                        <label>Recommendation</label>
+                        <p>
+                          Allianz should be retained or onboarded for the
+                          affluent customer segment, specifically to leverage
+                          the HomeFix ecosystem.
+                        </p>
+                      </div>
+                      <div class="reason-item">
+                        <strong>Service Layer:</strong>
+                        <span
+                          >The HomeFix product solves actual home maintenance
+                          problems, creating high retention and positive brand
+                          association.</span
+                        >
+                      </div>
+                      <div class="reason-item">
+                        <strong>Brand Trust:</strong>
+                        <span
+                          >Allianz provides the credibility needed for
+                          higher-premium sales (e.g., covering comprehensive art
+                          or jewelry collections).</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Execution Roadmap -->
+              <h3
+                style="
+                  font-family: 'Fraunces', serif;
+                  font-size: 1.25rem;
+                  margin: 2.5rem 0 1.5rem;
+                "
+              >
+                7.3 Execution Roadmap
+              </h3>
+
+              <div class="phase-card">
+                <div class="phase-header" onclick="togglePhase(this)">
+                  <span class="phase-badge">Phase 1</span>
+                  <h5>API Integration (Months 1-3)</h5>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="phase-content">
+                  <div class="phase-body">
+                    <div class="phase-grid">
+                      <div class="phase-item">
+                        <label>Action</label>
+                        <p>
+                          Deploy Tune Protect's Home Easy API on the AEON Member
+                          App.
+                        </p>
+                      </div>
+                      <div class="phase-item">
+                        <label>Campaign</label>
+                        <p>
+                          Launch a "One-Click Protect" campaign for renters.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-header" onclick="togglePhase(this)">
+                  <span class="phase-badge">Phase 2</span>
+                  <h5>POS Contextual Sales (Months 4-6)</h5>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="phase-content">
+                  <div class="phase-body">
+                    <div class="phase-grid">
+                      <div class="phase-item">
+                        <label>Action</label>
+                        <p>
+                          Integrate the Smart Home Device protection trigger at
+                          AEON Electronics checkout terminals (online and
+                          offline).
+                        </p>
+                      </div>
+                      <div class="phase-item">
+                        <label>Target</label>
+                        <p>Smart home devices, CCTVs, IoT products.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phase-card">
+                <div class="phase-header" onclick="togglePhase(this)">
+                  <span class="phase-badge">Phase 3</span>
+                  <h5>Premium Tier Launch (Months 7-9)</h5>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </div>
+                <div class="phase-content">
+                  <div class="phase-body">
+                    <div class="phase-grid">
+                      <div class="phase-item">
+                        <label>Action</label>
+                        <p>
+                          Introduce Allianz Smart Home Cover for AEON Credit
+                          Service's high-net-worth clients.
+                        </p>
+                      </div>
+                      <div class="phase-item">
+                        <label>Focus</label>
+                        <p>
+                          Emphasize the HomeFix concierge service as premium
+                          benefit.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Risk Assessment -->
+              <h3
+                style="
+                  font-family: 'Fraunces', serif;
+                  font-size: 1.25rem;
+                  margin: 2.5rem 0 1.5rem;
+                "
+              >
+                7.4 Risk Assessment
+              </h3>
+              <div class="card-grid">
+                <div class="card">
+                  <h4>Underinsurance Risk</h4>
+                  <p>
+                    Mitigated by using "First Loss" policies which pay out up to
+                    the limit regardless of total value.
+                  </p>
+                </div>
+                <div class="card">
+                  <h4>Integration Risk</h4>
+                  <p>
+                    Mitigated by utilizing Tune Protect's established "Partner
+                    API" and Zurich's "Sandbox" for testing before full
+                    deployment.
+                  </p>
+                </div>
+                <div class="card">
+                  <h4>Regulatory Risk</h4>
+                  <p>
+                    Ensure all "White Label" interfaces transparently display
+                    the insurer's PIDM membership and SST charges to comply with
+                    BNM transparency guidelines.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Conclusion -->
+              <div class="conclusion">
+                <h3>Strategic Positioning</h3>
+                <p>
+                  This strategic partnership, led by
+                  <span class="accent">Tune Protect</span> and supported by
+                  <span class="accent">Allianz</span>, positions AEON not just
+                  as a broker, but as a
+                  <span class="accent"
+                    >central hub for the modern Malaysian digital
+                    lifestyle</span
+                  >—protecting the home, the gadgets within it, and the
+                  financial well-being of the consumer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Collapse All Button -->
+    <button
+      class="collapse-float-btn"
+      onclick="collapseCurrentSection()"
+      title="Collapse All & Back to Top"
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M18 15l-6-6-6 6" />
+        <path d="M18 9l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script>
+      // Track current active section
+      let currentSectionId = "section-1";
+
+      // Toggle functions
+      function toggleSubsection(header) {
+        header.closest(".subsection").classList.toggle("open");
+      }
+
+      function toggleInsurer(header) {
+        header.closest(".insurer-card").classList.toggle("open");
+      }
+
+      function toggleStrategy(header) {
+        header.closest(".strategy-card").classList.toggle("open");
+      }
+
+      function togglePhase(header) {
+        header.closest(".phase-card").classList.toggle("open");
+      }
+
+      // Collapse all expanded items within current active section
+      function collapseCurrentSection() {
+        const section = document.getElementById(currentSectionId);
+        if (section) {
+          // Collapse all subsections
+          section.querySelectorAll(".subsection.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all insurer cards
+          section.querySelectorAll(".insurer-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all strategy cards
+          section.querySelectorAll(".strategy-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all phase cards
+          section.querySelectorAll(".phase-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+        }
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Collapse all expanded items within a specific section
+      function collapseAllInSection(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (section) {
+          // Collapse all subsections
+          section.querySelectorAll(".subsection.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all insurer cards
+          section.querySelectorAll(".insurer-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all strategy cards
+          section.querySelectorAll(".strategy-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+          // Collapse all phase cards
+          section.querySelectorAll(".phase-card.open").forEach((el) => {
+            el.classList.remove("open");
+          });
+        }
+      }
+
+      // Section Navigation - Show only selected section
+      function showSection(sectionId) {
+        // Update current section tracker
+        currentSectionId = sectionId;
+
+        // Hide all sections
+        document.querySelectorAll(".section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Show selected section
+        const targetSection = document.getElementById(sectionId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        // Update nav active state
+        document.querySelectorAll(".nav-item").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        const activeNav = document.querySelector(
+          `.nav-item[data-section="${sectionId}"]`
+        );
+        if (activeNav) {
+          activeNav.classList.add("active");
+        }
+
+        // Scroll to top of content
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Add click handlers to nav items
+      document.querySelectorAll(".nav-item[data-section]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const sectionId = this.dataset.section;
+          showSection(sectionId);
+        });
+      });
+
+      // Initialize - show first section
+      showSection("section-1");
+    </script>
+  </body>
+</html>
